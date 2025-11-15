@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Hostel Management System</title>
+    <link rel="stylesheet" href="student-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-graduation-cap"></i> Student Portal</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="#mess" class="nav-item" data-section="mess">
+                <i class="fas fa-utensils"></i> Mess Attendance
+            </a>
+            <a href="#fees" class="nav-item" data-section="fees">
+                <i class="fas fa-money-bill"></i> My Fees
+            </a>
+            <a href="#complaints" class="nav-item" data-section="complaints">
+                <i class="fas fa-exclamation-triangle"></i> Complaints
+            </a>
+            <a href="#notifications" class="nav-item" data-section="notifications">
+                <i class="fas fa-bell"></i> Notifications
+            </a>
+            <a href="#profile" class="nav-item" data-section="profile">
+                <i class="fas fa-user"></i> Profile
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notification-count">0</span>
+                </div>
+                <div class="user-info" id="user-info">
+                    <span id="user-name">Student</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="welcome-card">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="welcome-name">Student</span>!</h2>
+                    <p>Here's what's happening with your hostel account</p>
+                </div>
+                <div class="welcome-icon">
+                    <i class="fas fa-hand-wave"></i>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="room-number">-</h3>
+                        <p>Room Number</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="mess-status">Active</h3>
+                        <p>Mess Status</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pending-fees">₹0</h3>
+                        <p>Pending Fees</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pending-complaints">0</h3>
+                        <p>Active Complaints</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bell"></i> Recent Notifications</h3>
+                        <a href="#notifications" class="view-all" onclick="showSection('notifications')">View All</a>
+                    </div>
+                    <div class="card-body" id="recent-notifications">
+                        <p class="no-data">No recent notifications</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-info-circle"></i> Quick Info</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-label">Department:</span>
+                                <span class="info-value" id="dept-info">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Year:</span>
+                                <span class="info-value" id="year-info">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value" id="email-info">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Phone:</span>
+                                <span class="info-value" id="phone-info">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mess Attendance Section -->
+        <section id="mess" class="section">
+            <div class="section-header">
+                <h2>Mess Attendance</h2>
+                <p>Mark your attendance for today's meals</p>
+            </div>
+
+            <div class="mess-attendance-card">
+                <div class="date-selector">
+                    <label for="attendance-date">Select Date:</label>
+                    <input type="date" id="attendance-date" class="form-control">
+                </div>
+
+                <div class="meal-cards">
+                    <div class="meal-card">
+                        <div class="meal-header">
+                            <i class="fas fa-coffee"></i>
+                            <h3>Breakfast</h3>
+                            <span class="meal-price">₹30</span>
+                        </div>
+                        <div class="meal-time">7:00 AM - 9:00 AM</div>
+                        <div class="meal-actions">
+                            <button class="btn btn-success" onclick="markAttendance('Breakfast', 'Present')">
+                                <i class="fas fa-check"></i> Present
+                            </button>
+                            <button class="btn btn-danger" onclick="markAttendance('Breakfast', 'Absent')">
+                                <i class="fas fa-times"></i> Absent
+                            </button>
+                        </div>
+                        <div class="meal-status" id="breakfast-status"></div>
+                    </div>
+
+                    <div class="meal-card">
+                        <div class="meal-header">
+                            <i class="fas fa-hamburger"></i>
+                            <h3>Lunch</h3>
+                            <span class="meal-price">₹60</span>
+                        </div>
+                        <div class="meal-time">12:00 PM - 2:00 PM</div>
+                        <div class="meal-actions">
+                            <button class="btn btn-success" onclick="markAttendance('Lunch', 'Present')">
+                                <i class="fas fa-check"></i> Present
+                            </button>
+                            <button class="btn btn-danger" onclick="markAttendance('Lunch', 'Absent')">
+                                <i class="fas fa-times"></i> Absent
+                            </button>
+                        </div>
+                        <div class="meal-status" id="lunch-status"></div>
+                    </div>
+
+                    <div class="meal-card">
+                        <div class="meal-header">
+                            <i class="fas fa-pizza-slice"></i>
+                            <h3>Dinner</h3>
+                            <span class="meal-price">₹70</span>
+                        </div>
+                        <div class="meal-time">7:00 PM - 9:00 PM</div>
+                        <div class="meal-actions">
+                            <button class="btn btn-success" onclick="markAttendance('Dinner', 'Present')">
+                                <i class="fas fa-check"></i> Present
+                            </button>
+                            <button class="btn btn-danger" onclick="markAttendance('Dinner', 'Absent')">
+                                <i class="fas fa-times"></i> Absent
+                            </button>
+                        </div>
+                        <div class="meal-status" id="dinner-status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> Attendance History</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Breakfast</th>
+                                    <th>Lunch</th>
+                                    <th>Dinner</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-history">
+                                <tr><td colspan="5" class="no-data">No attendance records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fees Section -->
+        <section id="fees" class="section">
+            <div class="section-header">
+                <h2>My Fees</h2>
+                <p>View and track your fee payments</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-home"></i> Hostel Fees</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="hostel-fees-list">
+                            <p class="no-data">No pending hostel fees</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-utensils"></i> Mess Fees</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="mess-fees-list">
+                            <p class="no-data">No pending mess fees</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Complaints Section -->
+        <section id="complaints" class="section">
+            <div class="section-header">
+                <h2>Complaints</h2>
+                <button class="btn btn-primary" onclick="openNewComplaintModal()">
+                    <i class="fas fa-plus"></i> File New Complaint
+                </button>
+            </div>
+
+            <div class="complaints-list" id="complaints-list">
+                <p class="no-data">No complaints filed yet</p>
+            </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="notifications" class="section">
+            <div class="section-header">
+                <h2>Notifications</h2>
+                <button class="btn btn-secondary" onclick="markAllRead()">
+                    <i class="fas fa-check-double"></i> Mark All Read
+                </button>
+            </div>
+
+            <div class="notifications-list" id="notifications-list">
+                <p class="no-data">No notifications</p>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="section-header">
+                <h2>My Profile</h2>
+                <p>Manage your personal information</p>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3 id="profile-name">Student Name</h3>
+                        <p id="profile-id">Student ID: -</p>
+                    </div>
+
+                    <form id="profile-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="profile-name-input" class="form-control" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="profile-dept" class="form-control" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Year</label>
+                                <input type="text" id="profile-year" class="form-control" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Room Number</label>
+                                <input type="text" id="profile-room" class="form-control" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profile-email" class="form-control" placeholder="Enter your email">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profile-phone" class="form-control" placeholder="Enter your phone">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="updateProfile()">
+                                <i class="fas fa-save"></i> Update Profile
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="openChangePasswordModal()">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <script src="student-app.js"></script>
+</body>
+</html>
