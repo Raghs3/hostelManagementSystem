@@ -27,6 +27,7 @@ Thumbs.db
 *~
 
 # Database
+*.sql
 *.sql.backup
 *.db
 
